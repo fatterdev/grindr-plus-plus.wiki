@@ -26,6 +26,5 @@ https://github.com/fatterdev/grindr-plus-plus/releases/tag/v5.0.0-dev-f5c9702
 - **26.16.1 / 179451** — working rootless clone (login + Settings matrix verified).
 - **26.23.0 / 194910** — installs; launch blocked by native PairIP (declared not working).
 - Older packs (25.20.0 → 26.15.1): mapping present, untested.
-- Very small data partitions can hit `INSTALL_FAILED_INSUFFICIENT_STORAGE` on update.
 
 [[Home]] · Source: https://github.com/fatterdev/grindr-plus-plus
