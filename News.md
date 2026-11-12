@@ -1,33 +1,27 @@
-# News — terenzif/GrindrPlus
+# News
 
-Updates for this fork (not upstream Telegram / not the Home release list).
+Updates for **Grindr++** (not upstream Telegram / not the release list).
 
 ---
 
-## 2026-09-24 — Fork status & work in progress
+## 2026-11-12 — v5.0.0-dev-f5c9702
 
-**terenzif/GrindrPlus** is a personal/lab fork of the archived upstream. Goal: keep GrindrPlus usable on current Grindr builds without tying every feature release to a Grindr bump.
+First Ver.5 publication from the current line.
 
-### Done recently
+- **Install availability matrix** — the Install screen lists the installed host first, then downloadable versions with honest working / not-working states. The matrix updates from the repository without rebuilding the Manager.
+- **Rootless install hardening** — clone archives preserve entry compression (`resources.arsc` must stay stored and aligned), `extractNativeLibs` is patched for Play APKs, already-LSPatch-patched hosts are re-based on their embedded original APK, and intermediate files are freed before the system installer stages the APKs.
+- **Play/Aurora download** — host versions download through Play with a sequential stream and a retry. 194910 (26.23.0) downloads, patches and installs; its launch remains blocked by native PairIP, as the matrix declares.
+- **GrindMod icon** — cream plate, gear badge with an outlined hole, aligned with the Grindr++ brand.
+- **Docs** — `install-availability.md`, `e2e-wave5-install-availability.md`, and `-l 1` alignment across the docs.
 
-- **Remote mapping packs** — JSON per `versionCode` from GitHub (`mapping-packs/`), with device cache + bundled assets fallback (soft-fail).
-- **CI for the fork** — Verify + signed Build & Release with fork keystore; no upstream Telegram secrets required.
-- **News / branding** — In-app News points here (wiki). Manager About credits this fork.
-- **LSPatch tab** — Play download via `gplayapi` (best-effort). Cloudflare often **403**s the public Aurora dispenser → use **Custom Files** (local Grindr APK + module from Releases).
+### Downloads
 
-### In progress (pre-5.0)
+https://github.com/fatterdev/grindr-plus-plus/releases/tag/v5.0.0-dev-f5c9702
 
-- **Crash / stability** — soft-fail host `DatabaseHelper`, Room schema export, cut continuous crashes.
-- **Bulletproof persistence** — dual-process Room ownership, atomic config, fewer host-DB writes.
-- **Manager UX** — News ≠ Home; Info dialog layout; LSPatch reliable install path.
-- **Deeper 26.16.1 pack** — more method keys / soft-skips as needed.
+### Known limits
 
-### Current tip
+- 26.16.1 / 179451: working rootless clone.
+- 26.23.0 / 194910: installs, launch blocked by PairIP.
+- The update path needs free space for the system installer staging; very small data partitions can fail with `INSTALL_FAILED_INSUFFICIENT_STORAGE`.
 
-Grindr **26.16.1** / `179451`. APKs: [Releases](https://github.com/terenzif/GrindrPlus/releases).
-
-### Links
-
-- [[Home]] — target & quick links  
-- Source: https://github.com/terenzif/GrindrPlus  
-- Upstream (archived): https://github.com/R0rt1z2/GrindrPlus  
+[[Home]] · Source: https://github.com/fatterdev/grindr-plus-plus
